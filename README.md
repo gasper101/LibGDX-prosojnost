@@ -43,6 +43,7 @@ Demonstracija je zgrajena kot samostojen namizni projekt (`core` + `lwjgl3`) z g
 
 * **`si.um.feri.vaupot.prosojnost.TransparencyGame`** – glavni razred (`ApplicationAdapter`), ki pripravi 3D-sceno, kamero (`PerspectiveCamera` + `CameraInputController`), osvetlitev (`Environment`), oba izrisovalnika `ModelBatch`, preklope materialov in slovenski HUD z razširitvijo `gdx-freetype`.
 * **`si.um.feri.vaupot.prosojnost.NoOpRenderableSorter`** – lastna implementacija vmesnika `RenderableSorter` s prazno metodo `sort(...)`, ki ohrani prvotni vrstni red oddaje objektov v izris in služi kot kontrolni primer brez razvrščanja.
+* **`si.um.feri.vaupot.prosojnost.BuildingPreviewDemo`** – praktični primer predogleda postavitve objektov (*"ghost" preview*) na 3D-mreži s programsko zgrajenim stranskim menijem (`Scene2D` `Stage` + `Table`), pripenjanjem na mrežo in brisanjem elementov.
 
 ### Sestava demonstracijske scene
 
@@ -100,6 +101,7 @@ Scena je razdeljena na tri dele na skupni neprosojni podlagi z mrežo:
 | **`4`** | Preklop leve plošče: gladka polprosojnost (`Blending`) / trdi alfa izrez (`AlphaTest`) |
 | **`Q` / `E`** | Zmanjšanje / povečanje neprosojnosti (`opacity` od 10 % do 100 %) |
 | **`R`** | Ponastavitev kamere in vseh nastavitev na začetno stanje |
+| **`TAB`** | Preklop med tehničnim preizkusom in praktičnim primerom (*Predogled postavitve*) |
 | **`ESC`** | Izhod iz aplikacije |
 
 ---
@@ -133,7 +135,42 @@ Na levi plošči s proceduralno teksturo `AlphaTest` (prag `0.5`) odstrani mehke
 
 ---
 
-## 6. Kritična ocena rezultata
+## 6. Praktični primer: Predogled postavitve objektov ("Ghost" Preview)
+
+Poleg tehničnega testa osnovnih nastavitev prosojnosti projekt vključuje tudi praktičen, v igrah pogosto uporabljen učinek **predogleda postavitve objektov** (tipičen za strateške in gradbene igre). V ta pogled preklopimo s tipko **`TAB`**.
+
+### Kako deluje učinek prosojnosti
+* **Pripenjanje na mrežo (*grid snapping*):** položaj miške se z žarkom (`camera.getPickRay`) preslika na talno ravnino `y = 0` in zaokroži na celico mreže `12 × 12`.
+* **Polprosojen predogled:** predogled uporablja `BlendingAttribute` in `DepthTestAttribute(false)`. Če je polje prosto, se prikaže **polprosojno zeleno**; ob trčenju z obstoječim objektom ali ob robu mreže postane **utripajoče rdeč** (dinamična sprememba `opacity` s sinusno funkcijo), postavitev pa je onemogočena.
+* **Postavljeni elementi in steklene stene:** ob kliku se postavi trden neprosojen 3D-objekt (**Blok**, **Stolp**, **Zid**) ali polprosojna **Steklena stena**, ki tudi po postavitvi uporablja `BlendingAttribute` in v praksi preverja pravilno razvrščanje več prosojnih površin hkrati.
+* **Način brisanja:** ob izbiri načina **Briši** v stranskem meniju se objekt pod kazalcem (zaznan z `Intersector.intersectRayBounds`) obda s polprosojnim rdečim poudarkom, levi klik pa ga odstrani.
+
+### Upravljanje v načinu predogleda postavitve
+
+| Vhod | Funkcija |
+| :--- | :--- |
+| **Levi klik na mrežo / objekt** | Postavitev izbranega elementa (način *Postavi*) ali brisanje objekta (način *Briši*) |
+| **Desni klik + vlečenje** | Vrtenje kamere okoli mreže |
+| **Srednji klik + vlečenje** | Premikanje kamere (pan) |
+| **Kolešček miške** | Približevanje / oddaljevanje (zoom) |
+| **`SPACE`** (ali gumb v meniju) | Vrtenje elementa za 90° |
+| **`R`** (ali gumb v meniju) | Ponastavitev kamere |
+| **`TAB`** (ali gumb v meniju) | Preklop nazaj na tehnični preizkus |
+
+### Zaslonski posnetki in video demonstracija
+
+*Posnetek veljavnega (zelenega) predogleda in postavljenih prosojnih steklenih sten:*
+![Predogled postavitve - veljavno polje](images/img5.png)
+
+*Posnetek zaznanega trčenja (utripajoč rdeč predogled) ali izbire objekta za brisanje:*
+![Predogled postavitve - zasedeno polje ali brisanje](images/img6.png)
+
+### Video predstavitev
+<!-- Sem prilepi povezavo na video po navodilih spodaj -->
+
+---
+
+## 7. Kritična ocena rezultata
 
 ### Prednosti pristopa v libGDX 3D
 * **Samodejna osnovna podpora:** `ModelBatch` že privzeto uporablja `DefaultRenderableSorter`, zato za enostavne, med seboj ločene prosojne objekte (npr. okna, zaporedne plošče, preprosti učinki) ne potrebujemo lastnega algoritma razvrščanja.
