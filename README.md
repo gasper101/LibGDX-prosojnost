@@ -168,6 +168,16 @@ Poleg tehničnega testa osnovnih nastavitev prosojnosti projekt vključuje tudi 
 ### Video predstavitev
 
 
+https://github.com/user-attachments/assets/fa99497f-4142-407c-97bb-a5ddbc817ed1
+
+
+
+
+
+https://github.com/user-attachments/assets/2027fe25-d1ce-4a79-b2a1-72af52b519b4
+
+
+
 ---
 
 ## 7. Kritična ocena rezultata
