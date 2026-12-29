@@ -56,6 +56,8 @@ public class TransparencyGame extends ApplicationAdapter {
     private boolean useAdditiveBlending = false;
     private boolean useAlphaTest = false;
     private float opacity = 0.55f;
+    private BuildingDemo BuildingDemo;
+    private boolean showBuildingPreview = false;
 
     @Override
     public void create() {
@@ -82,6 +84,7 @@ public class TransparencyGame extends ApplicationAdapter {
 
         buildScene();
         applyMaterialSettings();
+        BuildingDemo = new BuildingDemo(hudFont, this::toggleViewMode);
     }
 
     private void buildScene() {
@@ -306,6 +309,16 @@ public class TransparencyGame extends ApplicationAdapter {
 
     @Override
     public void render() {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)) {
+            toggleViewMode();
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            Gdx.app.exit();
+        }
+        if (showBuildingPreview) {
+            BuildingDemo.render(Gdx.graphics.getDeltaTime());
+            return;
+        }
         handleInput();
         cameraController.update();
 
@@ -359,13 +372,14 @@ public class TransparencyGame extends ApplicationAdapter {
 
         hudFont.setColor(Color.WHITE);
         hudFont.draw(spriteBatch,
-            String.format("[Q/E] Neprosojnost (opacity): %.0f%%   |   [R] Ponastavi   |   Miška: vrtenje / zoom", opacity * 100f),
+            String.format("[Q/E] Neprosojnost (opacity): %.0f%%   |   [R] Ponastavi   |   [TAB] Predogled postavitve   |    Miška: vrtenje / zoom", opacity * 100f),
             x, y);
 
         hudFont.setColor(Color.LIGHT_GRAY);
         hudFont.draw(spriteBatch,
             "Levo: AlphaTest   |   Sredina: 3 zaporedne plošče (R/G/B)   |   Desno: presekajoči se plošči (križ)",
             x, 28f);
+
 
         spriteBatch.end();
     }
@@ -377,6 +391,12 @@ public class TransparencyGame extends ApplicationAdapter {
         camera.update();
 
         hudCamera.setToOrtho(false, width, height);
+        BuildingDemo.resize(width, height);
+    }
+
+    private void toggleViewMode() {
+        showBuildingPreview = !showBuildingPreview;
+        Gdx.input.setInputProcessor(showBuildingPreview ? BuildingDemo.getInputProcessor() : cameraController);
     }
 
     @Override
@@ -391,5 +411,6 @@ public class TransparencyGame extends ApplicationAdapter {
         for (Model model : models) {
             model.dispose();
         }
+        BuildingDemo.dispose();
     }
 }
