@@ -160,13 +160,13 @@ Poleg tehničnega testa osnovnih nastavitev prosojnosti projekt vključuje tudi 
 ### Zaslonski posnetki in video demonstracija
 
 *Posnetek veljavnega (zelenega) predogleda in postavljenih prosojnih steklenih sten:*
-![Predogled postavitve - veljavno polje](images/img5.png)
+![Predogled postavitve - veljavno polje](images/img_5.png)
 
 *Posnetek zaznanega trčenja (utripajoč rdeč predogled) ali izbire objekta za brisanje:*
-![Predogled postavitve - zasedeno polje ali brisanje](images/img6.png)
+![Predogled postavitve - zasedeno polje ali brisanje](images/img_6.png)
 
 ### Video predstavitev
-<!-- Sem prilepi povezavo na video po navodilih spodaj -->
+
 
 ---
 
